@@ -1,0 +1,12 @@
+WAQQIT — SINGLE SOURCE OF TRUTH
+- Meaning sources: فكرة الموقع + الحزمة التقنية.docx / فكرة الموقع_.docx
+- Runtime: WordPress + Bricks + wp-plugin/waqqit-core
+- P0: NO AI runtime inside wp-plugin/waqqit-core/**
+- Hosting: Shared cPanel/LiteSpeed + PHP8 + MariaDB, no workers
+- Prayer pipeline: AlAdhan API + DB cache, fallback local deterministic
+- Anchors: start=adhan-5, end=adhan+10, round to nearest 5
+- Determinism: canonical inputs + inputs_hash sha256(canonical_json)
+- CI: PR checks + staging autopilot only
+- Production: manual ZIP release only
+- Secrets: GitHub Secrets only
+Now continue from docs/EXECUTION_PLAYBOOK.md, Stage 0.

@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Waqqit API — Final Unified Pack",
+    "_postman_id": "waqqit-final-20260309",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/waqqit/v1/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "waqqit",
+            "v1",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Generate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date_ymd\": \"2026-03-09\",\n  \"tasks\": [\n    {\n      \"title\": \"Deep work\",\n      \"duration\": 90,\n      \"priority\": 3\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/waqqit/v1/generate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "waqqit",
+            "v1",
+            "generate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Instances by date",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/waqqit/v1/instances?date=2026-03-09",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "waqqit",
+            "v1",
+            "instances"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-03-09"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}

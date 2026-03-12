@@ -1,0 +1,57 @@
+name: PR Checks (P0 + Secrets + Smoke)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: P0 No-AI scan (must fail)
+        run: |
+          set -e
+          TARGET="wp-plugin/waqqit-core"
+          PATTERN="(ollama|openai|anthropic|gemini|llm|langchain|llamaindex)"
+          if grep -RInE "$PATTERN" "$TARGET"; then
+            echo "❌ AI runtime indicator found in plugin runtime."
+            exit 1
+          fi
+          echo "✅ No AI runtime indicators found."
+
+      - name: Secrets scan (must fail)
+        run: |
+          set -e
+          FILES=$(find . -type f \
+            -not -path './ops/scripts/*' \
+            -not -path './.github/workflows/*')
+          PATTERNS=(
+            "BEGIN OPENSSH PRIVATE KEY"
+            "BEGIN RSA PRIVATE KEY"
+            "AKIA[0-9A-Z]{16}"
+            "ghp_[A-Za-z0-9]{30,}"
+            "github_pat_[A-Za-z0-9_]{20,}"
+            "xox[baprs]-[A-Za-z0-9-]{10,}"
+            "AIza[0-9A-Za-z\-_]{35}"
+          )
+          for p in "${PATTERNS[@]}"; do
+            if grep -InE "$p" $FILES; then
+              echo "❌ Potential secret found for pattern: $p"
+              exit 1
+            fi
+          done
+          echo "✅ No secrets found."
+
+      - name: Smoke (file existence)
+        run: |
+          set -e
+          test -f wp-plugin/waqqit-core/waqqit-core.php
+          test -f wp-plugin/waqqit-core/includes/db.php
+          test -f wp-plugin/waqqit-core/includes/prayer.php
+          test -f wp-plugin/waqqit-core/includes/scheduler.php
+          test -f wp-plugin/waqqit-core/includes/rest.php
+          test -f wp-plugin/waqqit-core/includes/admin.php
+          test -f wp-plugin/waqqit-core/includes/shortcode.php
+          echo "✅ Smoke OK."

@@ -1,0 +1,57 @@
+name: Deploy to Staging (Manual approve via Environment)
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build plugin ZIP
+        run: |
+          set -e
+          cd wp-plugin
+          zip -r waqqit-core.zip waqqit-core
+          mv waqqit-core.zip ..
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: waqqit-core
+          path: waqqit-core.zip
+
+      - name: Deploy via SFTP (recommended)
+        if: ${{ secrets.STAGING_SSH_HOST != '' }}
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.STAGING_SSH_HOST }}
+          username: ${{ secrets.STAGING_SSH_USER }}
+          port: ${{ secrets.STAGING_SSH_PORT }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          source: "waqqit-core.zip"
+          target: ${{ secrets.STAGING_TMP_PATH }}
+
+      - name: Remote install (requires SSH)
+        if: ${{ secrets.STAGING_SSH_HOST != '' }}
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.STAGING_SSH_HOST }}
+          username: ${{ secrets.STAGING_SSH_USER }}
+          port: ${{ secrets.STAGING_SSH_PORT }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          script: |
+            set -e
+            cd "${{ secrets.STAGING_TMP_PATH }}"
+            unzip -o waqqit-core.zip -d .
+            PLUGINS_DIR="${{ secrets.STAGING_PLUGIN_PATH }}"
+            if [ -d "$PLUGINS_DIR/waqqit-core" ]; then
+              rm -rf "$PLUGINS_DIR/waqqit-core.prev" || true
+              mv "$PLUGINS_DIR/waqqit-core" "$PLUGINS_DIR/waqqit-core.prev"
+            fi
+            rm -rf "$PLUGINS_DIR/waqqit-core"
+            mv "./waqqit-core" "$PLUGINS_DIR/waqqit-core"
+            echo "Deployed. Previous kept as waqqit-core.prev"

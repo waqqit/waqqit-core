@@ -1,0 +1,116 @@
+.env.example
+.github/
+  PULL_REQUEST_TEMPLATE.md
+  workflows/
+    deploy-staging.yml
+    pr-checks.yml
+.gitignore
+README_START_HERE.md
+api/
+  curl/
+    generate.sh
+    generate_note.txt
+    health.sh
+    instances.sh
+  postman/
+    waqqit.postman_collection.json
+db/
+  migrations/
+    001_init_mvp.sql
+    010_post_mvp_reference.md
+  schema.sql
+  seeds/
+    templates_seed.json
+design/
+  ACCEPTANCE_CHECKLIST.md
+  ACCESSIBILITY_RTL_LTR.md
+  ADMIN_WPADMIN_LAYOUTS.md
+  BRICKS_MAPPING.md
+  COMPONENT_LIBRARY.md
+  DESIGN_SYSTEM_TOKENS.md
+  IA_SITEMAP_MOBILE.md
+  IA_SITEMAP_WEB.md
+  MICROCOPY_AR_EN.md
+  MOBILE_SCREENS_SPECS.md
+  PERSONAS_JTBD.md
+  PRODUCT_BRIEF.md
+  README.md
+  USER_FLOWS_WIREFLOWS.md
+  WEB_SCREENS_SPECS.md
+docker-compose.yml
+docs/
+  CURRENT_STACK_FROM_WORDPRESS_PDF.md
+  EXECUTION_PLAYBOOK.html
+  EXECUTION_PLAYBOOK.md
+  EXECUTION_PLAYBOOK.txt
+  FINAL_VALIDATION.html
+  FINAL_VALIDATION.md
+  FINAL_VALIDATION.txt
+  LOVABLE_PROMPT_PACK.html
+  LOVABLE_PROMPT_PACK.md
+  LOVABLE_PROMPT_PACK.txt
+  MASTER_PLAN.docx
+  MASTER_PLAN.html
+  MASTER_PLAN.md
+  MASTER_PLAN.txt
+  MERGE_REPORT.html
+  MERGE_REPORT.md
+  MERGE_REPORT.txt
+  MIGRATION_GUIDE.md
+  NEW_CHAT_STARTER.txt
+  RELEASE_CHECKLISTS.md
+  RISK_REGISTER.md
+  SOURCE_CORPUS.md
+  design_bible_20260309/
+    ACCEPTANCE_CHECKLIST.md
+    README.md
+  inventory/
+    packages_inventory.csv
+    packages_inventory.json
+mobile/
+  flutter/
+    README.md
+    lib/
+      main.dart
+    pubspec.yaml
+ops/
+  policies/
+    NO_AI_RUNTIME_POLICY.md
+    SECRETS_POLICY.md
+    STACK_POLICY.md
+  scripts/
+    scan_no_ai.ps1
+    scan_secrets.ps1
+    smoke.ps1
+  tasks/
+    QUEUE.md
+tests/
+  phpunit/
+    README.md
+    TEST_CASES.md
+  playwright/
+    package.json
+    playwright.config.ts
+    tests/
+      health.spec.ts
+website/
+  marketing/
+    about.md
+    faq.md
+    landing.md
+    pricing.md
+    privacy-summary.md
+    terms-summary.md
+wp-plugin/
+  waqqit-core/
+    includes/
+      admin.php
+      constants.php
+      db.php
+      i18n.php
+      prayer.php
+      praytimes.php
+      rest.php
+      scheduler.php
+      shortcode.php
+    waqqit-core.php

@@ -1,0 +1,22 @@
+{
+  "templates": [
+    {
+      "slug": "student-deep-work",
+      "name_ar": "طالب — عمل عميق",
+      "focus_blocks": 3,
+      "notes": "Reference only"
+    },
+    {
+      "slug": "employee-balanced",
+      "name_ar": "موظف — يوم متوازن",
+      "focus_blocks": 2,
+      "notes": "Reference only"
+    },
+    {
+      "slug": "caregiver-flex",
+      "name_ar": "رعاية — يوم مرن",
+      "focus_blocks": 1,
+      "notes": "Reference only"
+    }
+  ]
+}
