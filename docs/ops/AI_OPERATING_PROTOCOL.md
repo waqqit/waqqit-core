@@ -1,48 +1,54 @@
-﻿# AI Operating Protocol — Waqqit
+# AI Operating Protocol — Waqqit v1.1
 
-## Fixed Runtime
-- WordPress + Bricks + waqqit-core plugin
-- No AI runtime inside wp-plugin/waqqit-core/**
+## Fixed runtime
+- WordPress + Bricks + `waqqit-core`
+- No AI runtime inside `wp-plugin/waqqit-core/**`
 - Staging first, production manual only
 
-## Tool Roles
-- Manus: browser execution only
-- Cline: repo/code assistant only
-- GitHub: central bridge
-- Figma: visual source of truth
-- Lovable: inspiration/experimental source only
+## Tool roles
+- Cline + Codex: daily code execution
+- GitHub Copilot coding agent: background PR helper only
+- Google Stitch: concept generator only
+- Figma: design source of truth
+- Zed: optional editor only
+- Manus: protected browser fallback only
+- ChatGPT/Gemini: analysis and review only
 
-## Manus Allowed
-- Open site and wp-admin
-- Review settings pages
-- Review Bricks and plugins
-- Run visual smoke checks
-- Report findings
+## Cline allowed
+- read repo files
+- propose diffs
+- edit after explicit approval
+- run safe local commands after approval
+- write docs/scripts/checklists
 
-## Manus Forbidden
-- Broad changes
-- Bulk delete
-- Production deploy
-- Payment/domain changes
-- Secret handling
+## Cline forbidden
+- no YOLO mode
+- no destructive terminal commands
+- no secrets handling
+- no architecture changes without explicit scope
+- no broad refactors without batch scope
 
-## Cline Allowed
-- Read files
-- Propose diffs
-- Edit only after approval
-- Write docs/scripts/checklists
+## Manus allowed
+- authenticated browser navigation when needed
+- wp-admin review
+- visual smoke checks
+- page/settings inspection
 
-## Cline Forbidden
-- No YOLO mode
-- No destructive terminal commands
-- No architecture changes
-- No secret handling
+## Manus forbidden
+- broad site changes
+- payment/domain/live production actions
+- secret handling
+- using Manus as the daily primary execution engine
 
-## Workflow
-1. Goal
-2. Scope
-3. Forbidden actions
-4. Execute one small batch
-5. Quick test
-6. Report
-7. Accept or rollback
+## Design protocol
+- Stitch may generate first-pass screens
+- Figma must hold the approved, final, reusable design system
+- no Stitch output is final until reviewed and normalized in Figma
+
+## Working style
+1. read first
+2. summarize scope
+3. change one batch at a time
+4. validate immediately
+5. record rollback
+6. move forward only after acceptance

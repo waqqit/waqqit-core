@@ -1,7 +1,14 @@
-# Waqqit Delivery Queue
+# Waqqit Queue v1.1
+
+## Current priority order
+1. Local Sync + Toolchain Bootstrap
+2. Guardrail Scans
+3. Docker local runtime
+4. Local WordPress + plugin activation
+5. Health/schema verification
 
 ## Stage 0 — governance and local runtime
-- [ ] repo unpacked to `C:\waqqitepo\waqqit-core`
+- [ ] repo synced to `C:\waqqit\repo\waqqit-core`
 - [ ] guardrail scans pass
 - [ ] docker local WP up
 
